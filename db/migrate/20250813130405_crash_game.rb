@@ -8,7 +8,7 @@ class CrashGame < ActiveRecord::Migration[8.0]
       t.decimal :crash_multiplier, precision: 10, scale: 4
       t.text :server_seed
       t.text :seed_hash, null: false
-      t.string :status, null: false
+      t.integer :status, null: false, default: 0
 
       t.timestamps
     end

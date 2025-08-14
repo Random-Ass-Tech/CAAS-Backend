@@ -15,13 +15,7 @@ class CrashGamesController < ApplicationController
 
   # POST /crash_games
   def create
-    @crash_game = CrashGame.new(crash_game_params)
 
-    if @crash_game.save
-      render json: @crash_game, status: :created, location: @crash_game
-    else
-      render json: @crash_game.errors, status: :unprocessable_entity
-    end
   end
 
   # PATCH/PUT /crash_games/1
