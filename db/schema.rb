@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_08_13_131435) do
+ActiveRecord::Schema[7.1].define(version: 2025_08_15_061256) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -28,11 +28,21 @@ ActiveRecord::Schema[7.1].define(version: 2025_08_13_131435) do
     t.decimal "crash_multiplier", precision: 10, scale: 4
     t.text "server_seed"
     t.text "seed_hash", null: false
-    t.string "status", null: false
+    t.integer "status", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_crash_games_on_company_id"
   end
 
+  create_table "master_secrets", force: :cascade do |t|
+    t.string "master_secret", null: false
+    t.string "game_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "company_id", null: false
+    t.index ["company_id"], name: "index_master_secrets_on_company_id"
+  end
+
   add_foreign_key "crash_games", "companies"
+  add_foreign_key "master_secrets", "companies"
 end
