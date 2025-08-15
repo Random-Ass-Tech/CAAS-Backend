@@ -10,7 +10,7 @@
 #  crash_multiplier :decimal(10, 4)
 #  server_seed      :text
 #  seed_hash        :text             not null
-#  status           :string           not null
+#  status           :integer          not null
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
 #

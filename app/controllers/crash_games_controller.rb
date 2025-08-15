@@ -15,7 +15,9 @@ class CrashGamesController < ApplicationController
 
   # POST /crash_games
   def create
-
+    company_id = params[:company_id]
+    Games::Crash::CrashGameWorker.perform_async(company_id)
+    render json: { message: "Crash game started" }, status: :created
   end
 
   # PATCH/PUT /crash_games/1
