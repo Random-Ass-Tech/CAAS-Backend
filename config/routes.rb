@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  require "sidekiq/web"
+  require "sidekiq-scheduler/web"
+  mount Sidekiq::Web => "/sidekiq_web_portal"
+
   resources :crash_games
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
