@@ -49,6 +49,6 @@ group :development, :test do
 
   # Load environment variables from .env files
   gem "dotenv-rails"
-  gem "sidekiq", "~> 6.5"
+  gem "sidekiq", "~> 8.0"
   gem "sidekiq-scheduler"
 end
