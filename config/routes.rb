@@ -3,6 +3,9 @@ Rails.application.routes.draw do
   require "sidekiq-scheduler/web"
   mount Sidekiq::Web => "/sidekiq_web_portal"
 
+  # ActionCable WebSocket endpoints
+  mount ActionCable.server => '/games/websocket'
+
   resources :crash_games
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

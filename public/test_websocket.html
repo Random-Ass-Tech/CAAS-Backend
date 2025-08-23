@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+</head>
+<body>
+    <h1>ActionCable WebSocket Test</h1>
+    <div id="status">Connecting...</div>
+    <div id="messages"></div>
+    
+    <script>
+        const statusDiv = document.getElementById('status');
+        const messagesDiv = document.getElementById('messages');
+        
+        // Create WebSocket connection
+        const socket = new WebSocket('ws://localhost:3000/games/websocket');
+        
+        socket.onopen = function(event) {
+            statusDiv.textContent = 'Connected!';
+            statusDiv.style.color = 'green';
+            
+            // Subscribe to GameChannel
+            const subscriptionMessage = {
+                command: "subscribe",
+                identifier: JSON.stringify({
+                    channel: "GameChannel",
+                    game_type: "crash",
+                    game_id: "1",
+                    company_id: "1"
+                })
+            };
+            
+            socket.send(JSON.stringify(subscriptionMessage));
+            addMessage('Sent subscription: ' + JSON.stringify(subscriptionMessage));
+        };
+        
+        socket.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+            addMessage('Received: ' + JSON.stringify(data, null, 2));
+        };
+        
+        socket.onerror = function(error) {
+            statusDiv.textContent = 'Error: ' + error;
+            statusDiv.style.color = 'red';
+            addMessage('WebSocket Error: ' + error);
+        };
+        
+        socket.onclose = function(event) {
+            statusDiv.textContent = 'Disconnected';
+            statusDiv.style.color = 'red';
+            addMessage('WebSocket closed: ' + event.code + ' - ' + event.reason);
+        };
+        
+        function addMessage(message) {
+            const div = document.createElement('div');
+            div.textContent = new Date().toLocaleTimeString() + ': ' + message;
+            div.style.borderBottom = '1px solid #ccc';
+            div.style.padding = '5px';
+            messagesDiv.appendChild(div);
+        }
+    </script>
+</body>
+</html>
